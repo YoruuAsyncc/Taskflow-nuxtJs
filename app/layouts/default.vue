@@ -1,6 +1,6 @@
 <template>
     <div class="min-h-dvh bg-zinc-100 text-zinc-900">
-        <div class="max-w-360 mx-auto px-4 md:px-6 py-4">
+        <div class="w-full px-4 md:px-6 py-4">
             <AppHeader />
             <!-- sidebar component -->
             <div class="flex gap-4 md:gap-6 items-start">
