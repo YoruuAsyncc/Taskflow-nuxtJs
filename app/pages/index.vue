@@ -59,14 +59,70 @@
                 </button>
             </div>
         </div>
+        <!-- KPI Cards -->
+        <section
+            aria-label="Ringkasan KPI"
+            class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"
+        >
+            <KpiCard v-for="stat in kpiStats" :key="stat.title" v-bind="stat" />
+        </section>
     </div>
 </template>
 
 <script setup lang="ts">
 useSeoMeta({
     title: "Dashboard Taskflow",
-    description: "Ini dashboard taskflow yang mau saya bangun dengan nuxtjs 4"
+    description: "Ini dashboard taskflow yang mau saya bangun dengan nuxtjs 4",
 });
 
 const activePeriod = ref<"Today" | "Weekly" | "Monthly">("Weekly");
+
+const kpiStats = computed(() => {
+    if (activePeriod.value === "Today") {
+        return [
+            {
+                title: "Tasks Completed",
+                value: 12,
+                delta: "+3",
+                icon: "i-lucide-check-circle",
+                highlighted: true,
+            },
+            {
+                title: "Tasks Pending",
+                value: 5,
+                delta: "-1",
+                icon: "i-lucide-clock",
+            },
+            {
+                title: "New Tasks",
+                value: 8,
+                delta: "+2",
+                icon: "i-lucide-plus-circle",
+            },
+        ];
+    }
+    if (activePeriod.value === "Weekly") {
+        return [
+            {
+                title: "Tasks Completed",
+                value: 85,
+                delta: "+15",
+                icon: "i-lucide-check-circle",
+                highlighted: true,
+            },
+            {
+                title: "Tasks Pending",
+                value: 20,
+                delta: "-5",
+                icon: "i-lucide-clock",
+            },
+            {
+                title: "New Tasks",
+                value: 30,
+                delta: "+10",
+                icon: "i-lucide-plus-circle",
+            },
+        ];
+    }
+});
 </script>
