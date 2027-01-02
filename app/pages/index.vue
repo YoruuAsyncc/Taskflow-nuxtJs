@@ -1,6 +1,72 @@
 <template>
-  <h1>Dashboard Taskflow</h1>
-  <div>
-    <p>Ini dashboard taskflow yang mau saya bangun dengan nuxtjs 4</p>
-  </div>
+    <div class="space-y-5">
+        <!-- Header halaman & kontrol filter -->
+        <div
+            class="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+        >
+            <div>
+                <p class="text-xs font-medium text-zinc-500">
+                    Workspace Overview
+                </p>
+                <h1
+                    class="text-2xl md:text-3xl font-semibold tracking-tight text-zinc-900"
+                >
+                    Dashboard
+                </h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button
+                    type="button"
+                    class="flex items-center gap-2 bg-white hover:bg-zinc-50 text-zinc-700 text-xs font-medium px-3.5 py-2 rounded-full border border-zinc-200/80 shadow-xs transition-colors cursor-pointer"
+                >
+                    <UIcon
+                        name="i-lucide-calendar"
+                        class="size-3.5 text-zinc-500"
+                    />
+                    <span class="tabular-nums">Dec 20 - Dec 26</span>
+                    <UIcon
+                        name="i-lucide-chevron-down"
+                        class="size-3.5 text-zinc-400"
+                    />
+                </button>
+
+                <button
+                    type="button"
+                    @click="
+                        activePeriod =
+                            activePeriod === 'Weekly' ? 'Today' : 'Weekly'
+                    "
+                    class="flex items-center gap-2 bg-white hover:bg-zinc-50 text-zinc-700 text-xs font-medium px-3.5 py-2 rounded-full border border-zinc-200/80 shadow-xs transition-colors cursor-pointer"
+                >
+                    <UIcon
+                        name="i-lucide-clock"
+                        class="size-3.5 text-zinc-500"
+                    />
+                    <span>{{ activePeriod }}</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="flex items-center gap-2.5 bg-zinc-900 hover:bg-zinc-800 active:translate-y-px text-white text-xs font-semibold pl-4 pr-1.5 py-1.5 rounded-full shadow-xs transition-all cursor-pointer"
+                >
+                    <span>New Task</span>
+                    <span
+                        class="size-6 rounded-full bg-white text-zinc-900 flex items-center justify-center"
+                    >
+                        <UIcon name="i-lucide-plus" class="size-3.5" />
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
 </template>
+
+<script setup lang="ts">
+useSeoMeta({
+    title: "Dashboard Taskflow",
+    description: "Ini dashboard taskflow yang mau saya bangun dengan nuxtjs 4"
+});
+
+const activePeriod = ref<"Today" | "Weekly" | "Monthly">("Weekly");
+</script>
